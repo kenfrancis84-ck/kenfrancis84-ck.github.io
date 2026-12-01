@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kenfrancis84-ck.github.io/sitemap.xml
