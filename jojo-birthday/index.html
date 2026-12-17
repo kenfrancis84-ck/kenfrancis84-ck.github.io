@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#221038">
+<title>Happy Birthday, JoJo!</title>
+<style>
+:root{color-scheme:dark;--white:#fff5fd;--pink:#ffc1dc;--gold:#ffe1a0}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;text-align:center;overflow-x:hidden;color:var(--white);font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% 16%,#743d78 0,#36224e 46%,#1d1533 100%)}main{width:min(100%,540px);padding:28px 22px 38px}.stars{color:#ffe1a0;letter-spacing:1.1em;padding-left:1.1em;font-size:1rem}h1{font-size:clamp(2.1rem,10vw,3.3rem);line-height:1.12;margin:22px 0 10px}h1 span{color:var(--pink)}.intro{font-size:1.03rem;line-height:1.5;color:#f2ddf3}.gift{font-size:clamp(5.5rem,27vw,8.5rem);display:block;margin:20px auto 8px;background:none;border:0;cursor:pointer;filter:drop-shadow(0 12px 20px #12071a88);touch-action:manipulation;line-height:1.2}.gift:not(:disabled):hover{transform:scale(1.06)}button:focus-visible{outline:3px solid var(--gold);outline-offset:6px}.hint{color:#ffe6bf;font-size:.95rem;min-height:2.8em}.card{display:none;margin:14px auto 0;padding:28px 22px;background:#ffffff12;border:1px solid #ffffff32;border-radius:24px;box-shadow:0 18px 50px #14082050;line-height:1.65}.card h2{font-size:clamp(1.6rem,7vw,2.2rem);margin:0 0 12px;color:var(--pink)}.card p{margin:12px 0}.signature{font-weight:700;color:var(--gold)}.control{font:inherit;color:#fff;background:#ffffff17;border:1px solid #ffffff50;border-radius:999px;padding:11px 18px;cursor:pointer;touch-action:manipulation}.music{margin:22px 0 0;font-size:.92rem}.replay{margin-top:16px}.opening .gift{animation:shake .35s ease-in-out infinite}.revealed .gift,.revealed .hint,.revealed .intro{display:none}.revealed .card{display:block;animation:arrive .7s ease-out both}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes shake{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.08)}}@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="scene">
+<div class="stars" aria-hidden="true">✦ ✦ ✦</div>
+<h1>Happy Birthday,<br><span>JoJo!</span> 🥳</h1>
+<p class="intro">A little surprise from someone who’s really grateful for you.</p>
+<button class="gift" id="openGift" type="button" aria-label="Open your birthday present">🎁</button>
+<p class="hint" id="hint">Tap your present to open it</p>
+<section class="card" id="message" aria-labelledby="messageTitle">
+<h2 id="messageTitle">To my friend JoJo 💛</h2>
+<p>Thank you for always being there for me, even when I’m angry or not in a good mood.</p>
+<p>You always find a way to make me laugh and ease my worries. You never let me lose my smile, and that means so much to me.</p>
+<p>I miss you so much, and I’m grateful to have a friend like you. Happy birthday, JoJo! 🎂</p>
+<p class="signature">With love, your friend Ken</p>
+<button class="control replay" id="replay" type="button">Replay the surprise</button>
+</section>
+<button class="control music" id="musicToggle" type="button" aria-pressed="true">Music on</button>
+<p class="visually-hidden" id="status" aria-live="polite"></p>
+</main>
+<script>
+(()=>{const scene=document.getElementById('scene'),gift=document.getElementById('openGift'),replay=document.getElementById('replay'),hint=document.getElementById('hint'),status=document.getElementById('status');let timer=null,opened=false;gift.addEventListener('click',()=>{if(opened)return;opened=true;gift.disabled=true;hint.textContent='Your surprise is almost here...';scene.classList.add('opening');const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:2300;timer=setTimeout(()=>{scene.classList.remove('opening');scene.classList.add('revealed');status.textContent='Surprise! Happy Birthday, JoJo!';},delay)});replay.addEventListener('click',()=>{clearTimeout(timer);opened=false;scene.classList.remove('opening','revealed');gift.disabled=false;hint.textContent='Tap your present to open it';status.textContent='The surprise is ready to open again.';gift.focus()})})();
+</script>
+<script src="../birthday/music.js?v=1"></script>
+</body>
+</html>
