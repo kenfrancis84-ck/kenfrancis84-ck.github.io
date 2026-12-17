@@ -1,200 +1,200 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#171125">
-  <meta name="description" content="A little birthday surprise for Ken.">
-  <title>Happy Birthday, Ken!</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --night: #171125;
-      --plum: #251634;
-      --pink: #ff7f9f;
-      --gold: #ffd477;
-      --mint: #9ef0d0;
-      --white: #fff9f1;
-      --muted: #d8cddd;
-      --ease: cubic-bezier(.2,.8,.2,1);
-    }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: var(--night); }
-    body {
-      margin: 0; min-height: 100svh; min-height: 100vh; overflow-x: hidden;
-      display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
-      color: var(--white); font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: radial-gradient(ellipse at 50% 42%, #492445 0%, #2a1937 35%, var(--night) 76%);
-    }
-    .scene { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; width: min(100%, 560px); min-height: min(760px, calc(100svh - 48px)); justify-content: center; text-align: center; }
-    .glow { position: absolute; z-index: -1; top: 50%; left: 50%; width: min(92vw, 500px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(255,127,159,.17), rgba(255,212,119,.06) 42%, transparent 70%); pointer-events: none; }
-    .eyebrow { margin: 0 0 10px; color: var(--mint); font-size: .76rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
-    h1 { margin: 0; color: var(--white); font-size: clamp(2.25rem, 10vw, 4rem); line-height: 1.05; letter-spacing: -.055em; font-weight: 850; text-wrap: balance; }
-    .hint { margin: 12px 0 0; color: var(--muted); font-size: clamp(1rem, 4vw, 1.12rem); line-height: 1.5; }
-    .gift-area { position: relative; display: grid; place-items: center; width: min(76vw, 340px); height: min(76vw, 340px); min-height: 250px; margin: 12px 0 6px; }
-    .present-button { appearance: none; position: relative; z-index: 2; width: 100%; height: 100%; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-    .present-button:focus-visible, .replay:focus-visible { outline: 3px solid var(--mint); outline-offset: 7px; }
-    .gift { position: relative; width: min(56vw, 218px); height: min(47vw, 180px); min-width: 166px; min-height: 140px; filter: drop-shadow(0 22px 22px rgba(0,0,0,.26)); transition: transform .25s var(--ease); }
-    .present-button:hover .gift { transform: translateY(-5px) rotate(-2deg); }
-    .present-button:active .gift { transform: scale(.96); }
-    .box { position: absolute; left: 8%; bottom: 0; width: 84%; height: 70%; border: 1px solid rgba(255,255,255,.4); border-radius: 12px 12px 18px 18px; background: linear-gradient(135deg,#ff9a98,#f04d83 68%,#d94178); overflow: hidden; }
-    .box::before, .lid::before { content: ""; position: absolute; left: 42%; width: 16%; height: 100%; background: linear-gradient(90deg,#ffd982,#fff0b6 50%,#ffc95d); box-shadow: 0 0 15px rgba(255,220,130,.28); }
-    .box::after { content: ""; position: absolute; left: 0; top: 15%; width: 100%; height: 1px; background: rgba(255,255,255,.28); }
-    .lid { position: absolute; z-index: 2; left: 2%; top: 17%; width: 96%; height: 24%; border-radius: 12px; border: 1px solid rgba(255,255,255,.52); background: linear-gradient(135deg,#ffaaa0,#ff7191); transform-origin: 12% 88%; transition: transform .62s var(--ease), opacity .35s ease; }
-    .bow { position: absolute; z-index: 3; top: 1%; left: 50%; width: 58px; height: 32px; transform: translateX(-50%); }
-    .bow::before, .bow::after { content: ""; position: absolute; top: 0; width: 27px; height: 21px; border: 6px solid var(--gold); border-radius: 50% 50% 50% 12%; }
-    .bow::before { left: 1px; transform: rotate(23deg); }
-    .bow::after { right: 1px; transform: scaleX(-1) rotate(23deg); }
-    .bow span { position: absolute; z-index: 1; left: 23px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: #ffe4a2; }
-    .spark { position: absolute; z-index: 0; color: var(--gold); opacity: .85; animation: twinkle 2.2s ease-in-out infinite; }
-    .spark.s1 { left: 7%; top: 28%; font-size: 1.5rem; }
-    .spark.s2 { right: 9%; top: 22%; font-size: 1.1rem; animation-delay: .55s; color: var(--mint); }
-    .spark.s3 { right: 10%; bottom: 19%; font-size: 1.7rem; animation-delay: 1s; color: var(--pink); }
-    .spark.s4 { left: 13%; bottom: 17%; font-size: 1rem; animation-delay: 1.35s; color: var(--mint); }
-    .reveal { display: none; width: 100%; animation: reveal-in .72s var(--ease) both; }
-    .revealed .reveal { display: block; }
-    .revealed .intro { display: none; }
-    .name { margin: 0; font-size: clamp(5rem, 26vw, 10rem); line-height: .86; letter-spacing: -.085em; font-weight: 950; color: transparent; background: linear-gradient(135deg,#fff4c4 7%,#ffd477 38%,#ff8ea8 71%,#ffc4d0 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 8px 26px rgba(255,127,159,.24)); }
-    .wish { margin: 18px auto 0; max-width: 25ch; color: var(--white); font-size: clamp(1.1rem,4.5vw,1.45rem); line-height: 1.45; font-weight: 650; text-wrap: balance; }
-    .replay { margin-top: 27px; padding: 12px 20px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(255,255,255,.08); color: var(--white); font: inherit; font-weight: 650; cursor: pointer; transition: background .2s ease, transform .2s ease; }
-    .replay:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
-    .burst { position: absolute; z-index: 4; inset: 0; pointer-events: none; opacity: 0; transform: scale(.15); }
-    .burst::before { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; transform: translate(-50%,-50%); background: #fff1b3; box-shadow: 0 0 22px 10px rgba(255,220,130,.65), 0 0 75px 36px rgba(255,117,164,.32); }
-    .particle { position: absolute; left: 50%; top: 50%; width: var(--size); height: calc(var(--size) * 1.55); border-radius: 3px; background: var(--color); opacity: 0; transform: translate(-50%,-50%); }
-    .burst.go { animation: burst-pop .72s ease-out both; }
-    .burst.go .particle { animation: fly .95s var(--ease) both; animation-delay: var(--delay); }
-    .lid.open { transform: translate(-7px,-105px) rotate(-31deg); opacity: .15; }
-    .gift-area.building .gift { animation: anticipation 1.7s ease-in-out both; }
-    .gift-area.exploded .gift { animation: box-pop .9s var(--ease) both; }
-    .gift-area.exploded .spark { opacity: 0; }
-    @keyframes anticipation {
-      0%, 100% { transform: translateY(0) rotate(0) scale(1); }
-      15% { transform: translateY(-5px) rotate(-4deg); }
-      30% { transform: translateY(0) rotate(4deg) scale(1.02); }
-      45% { transform: translateY(-8px) rotate(-6deg); }
-      60% { transform: translateY(0) rotate(6deg) scale(1.04); }
-      75% { transform: translateY(-11px) rotate(-7deg); }
-      90% { transform: translateY(0) rotate(7deg) scale(1.08); }
-    }
-    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    @keyframes twinkle { 0%,100% { transform: scale(.8) rotate(0); opacity: .45; } 50% { transform: scale(1.18) rotate(18deg); opacity: 1; } }
-    @keyframes burst-pop { 0% { opacity: 0; transform: scale(.15); } 18% { opacity: 1; } 65% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
-    @keyframes fly { 0% { opacity: 0; transform: translate(-50%,-50%) rotate(0) scale(.4); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--spin)) scale(1); } }
-    @keyframes box-pop { 0% { transform: scale(1); opacity: 1; } 45% { transform: scale(1.12); } 100% { transform: scale(.52); opacity: 0; } }
-    @keyframes reveal-in { from { opacity: 0; transform: translateY(20px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @media (max-height: 650px) { .scene { min-height: auto; } .gift-area { width: min(64vw,280px); height: min(64vw,280px); min-height: 220px; margin: 2px 0; } .hint { margin-top: 7px; } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171125">
+<meta name="description" content="A little birthday surprise for Ken.">
+<title>Happy Birthday, Ken!</title>
+<style>
+:root {
+color-scheme: dark;
+--night: #171125;
+--plum: #251634;
+--pink: #ff7f9f;
+--gold: #ffd477;
+--mint: #9ef0d0;
+--white: #fff9f1;
+--muted: #d8cddd;
+--ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--night); }
+body {
+margin: 0; min-height: 100svh; min-height: 100vh; overflow-x: hidden;
+display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+color: var(--white); font-family: ui-rounded, "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", sans-serif;
+background: radial-gradient(ellipse at 50% 42%, #492445 0%, #2a1937 35%, var(--night) 76%);
+}
+.scene { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; width: min(100%, 560px); min-height: min(760px, calc(100svh - 48px)); justify-content: center; text-align: center; }
+.glow { position: absolute; z-index: -1; top: 50%; left: 50%; width: min(92vw, 500px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(255,127,159,.17), rgba(255,212,119,.06) 42%, transparent 70%); pointer-events: none; }
+.eyebrow { margin: 0 0 10px; color: var(--mint); font-size: .76rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+h1 { margin: 0; color: var(--white); font-size: clamp(2.25rem, 10vw, 4rem); line-height: 1.05; letter-spacing: -.055em; font-weight: 850; text-wrap: balance; }
+.hint { margin: 12px 0 0; color: var(--muted); font-size: clamp(1rem, 4vw, 1.12rem); line-height: 1.5; }
+.gift-area { position: relative; display: grid; place-items: center; width: min(76vw, 340px); height: min(76vw, 340px); min-height: 250px; margin: 12px 0 6px; }
+.present-button { appearance: none; position: relative; z-index: 2; width: 100%; height: 100%; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.present-button:focus-visible, .replay:focus-visible { outline: 3px solid var(--mint); outline-offset: 7px; }
+.gift { position: relative; width: min(56vw, 218px); height: min(47vw, 180px); min-width: 166px; min-height: 140px; filter: drop-shadow(0 22px 22px rgba(0,0,0,.26)); transition: transform .25s var(--ease); }
+.present-button:hover .gift { transform: translateY(-5px) rotate(-2deg); }
+.present-button:active .gift { transform: scale(.96); }
+.box { position: absolute; left: 8%; bottom: 0; width: 84%; height: 70%; border: 1px solid rgba(255,255,255,.4); border-radius: 12px 12px 18px 18px; background: linear-gradient(135deg,#ff9a98,#f04d83 68%,#d94178); overflow: hidden; }
+.box::before, .lid::before { content: ""; position: absolute; left: 42%; width: 16%; height: 100%; background: linear-gradient(90deg,#ffd982,#fff0b6 50%,#ffc95d); box-shadow: 0 0 15px rgba(255,220,130,.28); }
+.box::after { content: ""; position: absolute; left: 0; top: 15%; width: 100%; height: 1px; background: rgba(255,255,255,.28); }
+.lid { position: absolute; z-index: 2; left: 2%; top: 17%; width: 96%; height: 24%; border-radius: 12px; border: 1px solid rgba(255,255,255,.52); background: linear-gradient(135deg,#ffaaa0,#ff7191); transform-origin: 12% 88%; transition: transform .62s var(--ease), opacity .35s ease; }
+.bow { position: absolute; z-index: 3; top: 1%; left: 50%; width: 58px; height: 32px; transform: translateX(-50%); }
+.bow::before, .bow::after { content: ""; position: absolute; top: 0; width: 27px; height: 21px; border: 6px solid var(--gold); border-radius: 50% 50% 50% 12%; }
+.bow::before { left: 1px; transform: rotate(23deg); }
+.bow::after { right: 1px; transform: scaleX(-1) rotate(23deg); }
+.bow span { position: absolute; z-index: 1; left: 23px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: #ffe4a2; }
+.spark { position: absolute; z-index: 0; color: var(--gold); opacity: .85; animation: twinkle 2.2s ease-in-out infinite; }
+.spark.s1 { left: 7%; top: 28%; font-size: 1.5rem; }
+.spark.s2 { right: 9%; top: 22%; font-size: 1.1rem; animation-delay: .55s; color: var(--mint); }
+.spark.s3 { right: 10%; bottom: 19%; font-size: 1.7rem; animation-delay: 1s; color: var(--pink); }
+.spark.s4 { left: 13%; bottom: 17%; font-size: 1rem; animation-delay: 1.35s; color: var(--mint); }
+.reveal { display: none; width: 100%; animation: reveal-in .72s var(--ease) both; }
+.revealed .reveal { display: block; }
+.revealed .intro { display: none; }
+.name { margin: 0; font-size: clamp(5rem, 26vw, 10rem); line-height: .86; letter-spacing: -.085em; font-weight: 950; color: transparent; background: linear-gradient(135deg,#fff4c4 7%,#ffd477 38%,#ff8ea8 71%,#ffc4d0 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 8px 26px rgba(255,127,159,.24)); }
+.wish { margin: 18px auto 0; max-width: 25ch; color: var(--white); font-size: clamp(1.1rem,4.5vw,1.45rem); line-height: 1.45; font-weight: 650; text-wrap: balance; }
+.replay { margin-top: 27px; padding: 12px 20px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; background: rgba(255,255,255,.08); color: var(--white); font: inherit; font-weight: 650; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.replay:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+.music-toggle { margin-top: 22px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(255,255,255,.06); color: var(--white); font: inherit; font-size: .9rem; cursor: pointer; touch-action: manipulation; }
+.music-toggle:focus-visible { outline: 3px solid var(--mint); outline-offset: 5px; }
+.burst { position: absolute; z-index: 4; inset: 0; pointer-events: none; opacity: 0; transform: scale(.15); }
+.burst::before { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border-radius: 50%; transform: translate(-50%,-50%); background: #fff1b3; box-shadow: 0 0 22px 10px rgba(255,220,130,.65), 0 0 75px 36px rgba(255,117,164,.32); }
+.particle { position: absolute; left: 50%; top: 50%; width: var(--size); height: calc(var(--size) * 1.55); border-radius: 3px; background: var(--color); opacity: 0; transform: translate(-50%,-50%); }
+.burst.go { animation: burst-pop .72s ease-out both; }
+.burst.go .particle { animation: fly .95s var(--ease) both; animation-delay: var(--delay); }
+.lid.open { transform: translate(-7px,-105px) rotate(-31deg); opacity: .15; }
+.gift-area.building .gift { animation: anticipation 1.7s ease-in-out both; }
+.gift-area.exploded .gift { animation: box-pop .9s var(--ease) both; }
+.gift-area.exploded .spark { opacity: 0; }
+@keyframes anticipation {
+0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+15% { transform: translateY(-5px) rotate(-4deg); }
+30% { transform: translateY(0) rotate(4deg) scale(1.02); }
+45% { transform: translateY(-8px) rotate(-6deg); }
+60% { transform: translateY(0) rotate(6deg) scale(1.04); }
+75% { transform: translateY(-11px) rotate(-7deg); }
+90% { transform: translateY(0) rotate(7deg) scale(1.08); }
+}
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@keyframes twinkle { 0%,100% { transform: scale(.8) rotate(0); opacity: .45; } 50% { transform: scale(1.18) rotate(18deg); opacity: 1; } }
+@keyframes burst-pop { 0% { opacity: 0; transform: scale(.15); } 18% { opacity: 1; } 65% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
+@keyframes fly { 0% { opacity: 0; transform: translate(-50%,-50%) rotate(0) scale(.4); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--spin)) scale(1); } }
+@keyframes box-pop { 0% { transform: scale(1); opacity: 1; } 45% { transform: scale(1.12); } 100% { transform: scale(.52); opacity: 0; } }
+@keyframes reveal-in { from { opacity: 0; transform: translateY(20px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-height: 650px) { .scene { min-height: auto; } .gift-area { width: min(64vw,280px); height: min(64vw,280px); min-height: 220px; margin: 2px 0; } .hint { margin-top: 7px; } }
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
 </head>
 <body>
-  <main class="scene" id="scene" aria-labelledby="headline">
-    <div class="glow" aria-hidden="true"></div>
-    <section class="intro" id="intro">
-      <p class="eyebrow">A little celebration</p>
-      <h1 id="headline">Happy Birthday!</h1>
-      <p class="hint">Tap the present</p>
-    </section>
-    <div class="gift-area" id="giftArea">
-      <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span>
-      <span class="spark s3" aria-hidden="true">✦</span><span class="spark s4" aria-hidden="true">✧</span>
-      <button class="present-button" id="openGift" type="button" aria-label="Open the birthday present">
-        <span class="gift" aria-hidden="true">
-          <span class="box"></span>
-          <span class="lid" id="lid"></span>
-          <span class="bow"><span></span></span>
-        </span>
-      </button>
-      <div class="burst" id="burst" aria-hidden="true"></div>
-    </div>
-    <section class="reveal" id="reveal" aria-live="polite" aria-atomic="true">
-      <p class="eyebrow">Today is all yours</p>
-      <h2 class="name">KEN</h2>
-      <p class="wish">Wishing you a birthday full of joy, laughter, and brilliant surprises.</p>
-      <button class="replay" id="replay" type="button">Replay the surprise</button>
-    </section>
-    <p class="visually-hidden" id="status" aria-live="polite"></p>
-  </main>
-  <script>
-    (() => {
-      const scene = document.getElementById('scene');
-      const giftArea = document.getElementById('giftArea');
-      const button = document.getElementById('openGift');
-      const replay = document.getElementById('replay');
-      const lid = document.getElementById('lid');
-      const burst = document.getElementById('burst');
-      const status = document.getElementById('status');
-      const colors = ['#ffd477', '#ff7f9f', '#9ef0d0', '#fff8e5', '#c5a7ff', '#ffb66e'];
-      let opened = false;
-      let timers = [];
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const hint = document.querySelector('.intro .hint');
-
-      function makeBurst() {
-        burst.replaceChildren();
-        const count = 34;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + ((i % 3) - 1) * .08;
-          const distance = 105 + ((i * 37) % 95);
-          const particle = document.createElement('i');
-          particle.className = 'particle';
-          particle.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
-          particle.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
-          particle.style.setProperty('--spin', `${((i * 83) % 650) - 325}deg`);
-          particle.style.setProperty('--size', `${5 + (i % 4) * 2}px`);
-          particle.style.setProperty('--color', colors[i % colors.length]);
-          particle.style.setProperty('--delay', `${(i % 5) * 18}ms`);
-          burst.append(particle);
-        }
-      }
-
-      function openPresent() {
-        if (opened) return;
-        opened = true;
-        button.disabled = true;
-        button.setAttribute('tabindex', '-1');
-        if (reducedMotion.matches) {
-          giftArea.classList.add('exploded');
-          scene.classList.add('revealed');
-          status.textContent = 'Surprise! Happy Birthday, Ken!';
-          return;
-        }
-        makeBurst();
-        hint.textContent = 'Something special is coming...';
-        giftArea.classList.add('building');
-        timers.push(setTimeout(() => {
-          giftArea.classList.remove('building');
-          lid.classList.add('open');
-          burst.classList.remove('go');
-          void burst.offsetWidth;
-          burst.classList.add('go');
-          giftArea.classList.add('exploded');
-        }, 1700));
-        timers.push(setTimeout(() => {
-          scene.classList.add('revealed');
-          status.textContent = 'Surprise! Happy Birthday, Ken!';
-        }, 2500));
-      }
-
-      function reset() {
-        timers.forEach(clearTimeout);
-        timers = [];
-        opened = false;
-        hint.textContent = 'Tap the present';
-        scene.classList.remove('revealed');
-        giftArea.classList.remove('building', 'exploded');
-        lid.classList.remove('open');
-        burst.classList.remove('go');
-        button.disabled = false;
-        button.removeAttribute('tabindex');
-        status.textContent = 'Birthday surprise reset. Tap the present to open it again.';
-        button.focus({ preventScroll: true });
-      }
-
-      button.addEventListener('click', openPresent);
-      replay.addEventListener('click', reset);
-    })();
-  </script>
+<main class="scene" id="scene" aria-labelledby="headline">
+<div class="glow" aria-hidden="true"></div>
+<section class="intro" id="intro">
+<p class="eyebrow">A little celebration</p>
+<h1 id="headline">Happy Birthday!</h1>
+<p class="hint">Tap the present</p>
+</section>
+<div class="gift-area" id="giftArea">
+<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span>
+<span class="spark s3" aria-hidden="true">✦</span><span class="spark s4" aria-hidden="true">✧</span>
+<button class="present-button" id="openGift" type="button" aria-label="Open the birthday present">
+<span class="gift" aria-hidden="true">
+<span class="box"></span>
+<span class="lid" id="lid"></span>
+<span class="bow"><span></span></span>
+</span>
+</button>
+<div class="burst" id="burst" aria-hidden="true"></div>
+</div>
+<section class="reveal" id="reveal" aria-live="polite" aria-atomic="true">
+<p class="eyebrow">Today is all yours</p>
+<h2 class="name">KEN</h2>
+<p class="wish">Wishing you a birthday full of joy, laughter, and brilliant surprises.</p>
+<button class="replay" id="replay" type="button">Replay the surprise</button>
+</section>
+<button class="music-toggle" id="musicToggle" type="button" aria-pressed="true">Music on</button>
+<p class="visually-hidden" id="status" aria-live="polite"></p>
+</main>
+<script>
+(() => {
+const scene = document.getElementById('scene');
+const giftArea = document.getElementById('giftArea');
+const button = document.getElementById('openGift');
+const replay = document.getElementById('replay');
+const lid = document.getElementById('lid');
+const burst = document.getElementById('burst');
+const status = document.getElementById('status');
+const colors = ['#ffd477', '#ff7f9f', '#9ef0d0', '#fff8e5', '#c5a7ff', '#ffb66e'];
+let opened = false;
+let timers = [];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const hint = document.querySelector('.intro .hint');
+function makeBurst() {
+burst.replaceChildren();
+const count = 34;
+for (let i = 0; i < count; i++) {
+const angle = (Math.PI * 2 * i) / count + ((i % 3) - 1) * .08;
+const distance = 105 + ((i * 37) % 95);
+const particle = document.createElement('i');
+particle.className = 'particle';
+particle.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+particle.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
+particle.style.setProperty('--spin', `${((i * 83) % 650) - 325}deg`);
+particle.style.setProperty('--size', `${5 + (i % 4) * 2}px`);
+particle.style.setProperty('--color', colors[i % colors.length]);
+particle.style.setProperty('--delay', `${(i % 5) * 18}ms`);
+burst.append(particle);
+}
+}
+function openPresent() {
+if (opened) return;
+opened = true;
+button.disabled = true;
+button.setAttribute('tabindex', '-1');
+if (reducedMotion.matches) {
+giftArea.classList.add('exploded');
+scene.classList.add('revealed');
+status.textContent = 'Surprise! Happy Birthday, Ken!';
+return;
+}
+makeBurst();
+hint.textContent = 'Something special is coming...';
+giftArea.classList.add('building');
+timers.push(setTimeout(() => {
+giftArea.classList.remove('building');
+lid.classList.add('open');
+burst.classList.remove('go');
+void burst.offsetWidth;
+burst.classList.add('go');
+giftArea.classList.add('exploded');
+}, 1700));
+timers.push(setTimeout(() => {
+scene.classList.add('revealed');
+status.textContent = 'Surprise! Happy Birthday, Ken!';
+}, 2500));
+}
+function reset() {
+timers.forEach(clearTimeout);
+timers = [];
+opened = false;
+hint.textContent = 'Tap the present';
+scene.classList.remove('revealed');
+giftArea.classList.remove('building', 'exploded');
+lid.classList.remove('open');
+burst.classList.remove('go');
+button.disabled = false;
+button.removeAttribute('tabindex');
+status.textContent = 'Birthday surprise reset. Tap the present to open it again.';
+button.focus({ preventScroll: true });
+}
+button.addEventListener('click', openPresent);
+replay.addEventListener('click', reset);
+})();
+</script>
+<script src="music.js?v=1"></script>
 </body>
 </html>
