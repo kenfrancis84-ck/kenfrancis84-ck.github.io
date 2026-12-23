@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2200" viewBox="0 0 1200 2200">
+<rect width="1200" height="2200" fill="#081524"/>
+<text x="600" y="80" text-anchor="middle" font-family="Arial" font-size="54" font-weight="bold" fill="white">CANDLESTICK TIMEFRAMES</text>
+<text x="600" y="127" text-anchor="middle" font-family="Arial" font-size="28" fill="#bdcfe0">How smaller timeframes fit inside one day</text>
+<line x1="600" y1="170" x2="600" y2="250" stroke="#45d6a3" stroke-width="12"/>
+<rect x="60" y="248" width="1080" height="1425" rx="30" fill="#102c36" stroke="#45d6a3" stroke-width="8"/>
+<text x="600" y="315" text-anchor="middle" font-family="Arial" font-size="45" font-weight="bold" fill="#55e7b3">1 DAILY CANDLE = 24 HOURS</text>
+<text x="600" y="360" text-anchor="middle" font-family="Arial" font-size="25" fill="#d5e5e9">Number of smaller candles in one continuous 24-hour day</text>
+<text x="245" y="435" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#ffcf69">HOURS</text>
+<rect x="85" y="465" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="113" y1="494" x2="113" y2="542" stroke="#53d9ae" stroke-width="3"/>
+<rect x="106" y="504" width="14" height="26" fill="#53d9ae"/>
+<text x="136" y="510" font-family="Arial" font-size="25" font-weight="bold" fill="white">12 HOURS</text>
+<text x="136" y="548" font-family="Arial" font-size="25" fill="#a8d9cf">2 candles</text>
+<rect x="85" y="596" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="113" y1="625" x2="113" y2="673" stroke="#53d9ae" stroke-width="3"/>
+<rect x="106" y="635" width="14" height="26" fill="#53d9ae"/>
+<text x="136" y="641" font-family="Arial" font-size="25" font-weight="bold" fill="white">8 HOURS</text>
+<text x="136" y="679" font-family="Arial" font-size="25" fill="#a8d9cf">3 candles</text>
+<rect x="85" y="727" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="113" y1="756" x2="113" y2="804" stroke="#53d9ae" stroke-width="3"/>
+<rect x="106" y="766" width="14" height="26" fill="#53d9ae"/>
+<text x="136" y="772" font-family="Arial" font-size="25" font-weight="bold" fill="white">6 HOURS</text>
+<text x="136" y="810" font-family="Arial" font-size="25" fill="#a8d9cf">4 candles</text>
+<rect x="85" y="858" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="113" y1="887" x2="113" y2="935" stroke="#53d9ae" stroke-width="3"/>
+<rect x="106" y="897" width="14" height="26" fill="#53d9ae"/>
+<text x="136" y="903" font-family="Arial" font-size="25" font-weight="bold" fill="white">4 HOURS</text>
+<text x="136" y="941" font-family="Arial" font-size="25" fill="#a8d9cf">6 candles</text>
+<rect x="85" y="989" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="113" y1="1018" x2="113" y2="1066" stroke="#53d9ae" stroke-width="3"/>
+<rect x="106" y="1028" width="14" height="26" fill="#53d9ae"/>
+<text x="136" y="1034" font-family="Arial" font-size="25" font-weight="bold" fill="white">3 HOURS</text>
+<text x="136" y="1072" font-family="Arial" font-size="25" fill="#a8d9cf">8 candles</text>
+<rect x="85" y="1120" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="113" y1="1149" x2="113" y2="1197" stroke="#53d9ae" stroke-width="3"/>
+<rect x="106" y="1159" width="14" height="26" fill="#53d9ae"/>
+<text x="136" y="1165" font-family="Arial" font-size="25" font-weight="bold" fill="white">2 HOURS</text>
+<text x="136" y="1203" font-family="Arial" font-size="25" fill="#a8d9cf">12 candles</text>
+<rect x="85" y="1251" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="113" y1="1280" x2="113" y2="1328" stroke="#53d9ae" stroke-width="3"/>
+<rect x="106" y="1290" width="14" height="26" fill="#53d9ae"/>
+<text x="136" y="1296" font-family="Arial" font-size="25" font-weight="bold" fill="white">1 HOUR</text>
+<text x="136" y="1334" font-family="Arial" font-size="25" fill="#a8d9cf">24 candles</text>
+<text x="595" y="435" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#ffcf69">MINUTES</text>
+<rect x="435" y="465" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="463" y1="494" x2="463" y2="542" stroke="#53d9ae" stroke-width="3"/>
+<rect x="456" y="504" width="14" height="26" fill="#53d9ae"/>
+<text x="486" y="510" font-family="Arial" font-size="25" font-weight="bold" fill="white">45 MIN</text>
+<text x="486" y="548" font-family="Arial" font-size="25" fill="#a8d9cf">32 candles</text>
+<rect x="435" y="596" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="463" y1="625" x2="463" y2="673" stroke="#53d9ae" stroke-width="3"/>
+<rect x="456" y="635" width="14" height="26" fill="#53d9ae"/>
+<text x="486" y="641" font-family="Arial" font-size="25" font-weight="bold" fill="white">30 MIN</text>
+<text x="486" y="679" font-family="Arial" font-size="25" fill="#a8d9cf">48 candles</text>
+<rect x="435" y="727" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="463" y1="756" x2="463" y2="804" stroke="#53d9ae" stroke-width="3"/>
+<rect x="456" y="766" width="14" height="26" fill="#53d9ae"/>
+<text x="486" y="772" font-family="Arial" font-size="25" font-weight="bold" fill="white">15 MIN</text>
+<text x="486" y="810" font-family="Arial" font-size="25" fill="#a8d9cf">96 candles</text>
+<rect x="435" y="858" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="463" y1="887" x2="463" y2="935" stroke="#53d9ae" stroke-width="3"/>
+<rect x="456" y="897" width="14" height="26" fill="#53d9ae"/>
+<text x="486" y="903" font-family="Arial" font-size="25" font-weight="bold" fill="white">10 MIN</text>
+<text x="486" y="941" font-family="Arial" font-size="25" fill="#a8d9cf">144 candles</text>
+<rect x="435" y="989" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="463" y1="1018" x2="463" y2="1066" stroke="#53d9ae" stroke-width="3"/>
+<rect x="456" y="1028" width="14" height="26" fill="#53d9ae"/>
+<text x="486" y="1034" font-family="Arial" font-size="25" font-weight="bold" fill="white">5 MIN</text>
+<text x="486" y="1072" font-family="Arial" font-size="25" fill="#a8d9cf">288 candles</text>
+<rect x="435" y="1120" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="463" y1="1149" x2="463" y2="1197" stroke="#53d9ae" stroke-width="3"/>
+<rect x="456" y="1159" width="14" height="26" fill="#53d9ae"/>
+<text x="486" y="1165" font-family="Arial" font-size="25" font-weight="bold" fill="white">3 MIN</text>
+<text x="486" y="1203" font-family="Arial" font-size="25" fill="#a8d9cf">480 candles</text>
+<rect x="435" y="1251" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="463" y1="1280" x2="463" y2="1328" stroke="#53d9ae" stroke-width="3"/>
+<rect x="456" y="1290" width="14" height="26" fill="#53d9ae"/>
+<text x="486" y="1296" font-family="Arial" font-size="25" font-weight="bold" fill="white">2 MIN</text>
+<text x="486" y="1334" font-family="Arial" font-size="25" fill="#a8d9cf">720 candles</text>
+<rect x="435" y="1382" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="463" y1="1411" x2="463" y2="1459" stroke="#53d9ae" stroke-width="3"/>
+<rect x="456" y="1421" width="14" height="26" fill="#53d9ae"/>
+<text x="486" y="1427" font-family="Arial" font-size="25" font-weight="bold" fill="white">1 MIN</text>
+<text x="486" y="1465" font-family="Arial" font-size="25" fill="#a8d9cf">1,440 candles</text>
+<text x="945" y="435" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#ffcf69">SECONDS</text>
+<rect x="785" y="465" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="813" y1="494" x2="813" y2="542" stroke="#53d9ae" stroke-width="3"/>
+<rect x="806" y="504" width="14" height="26" fill="#53d9ae"/>
+<text x="836" y="510" font-family="Arial" font-size="25" font-weight="bold" fill="white">45 SEC</text>
+<text x="836" y="548" font-family="Arial" font-size="25" fill="#a8d9cf">1,920 candles</text>
+<rect x="785" y="596" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="813" y1="625" x2="813" y2="673" stroke="#53d9ae" stroke-width="3"/>
+<rect x="806" y="635" width="14" height="26" fill="#53d9ae"/>
+<text x="836" y="641" font-family="Arial" font-size="25" font-weight="bold" fill="white">30 SEC</text>
+<text x="836" y="679" font-family="Arial" font-size="25" fill="#a8d9cf">2,880 candles</text>
+<rect x="785" y="727" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="813" y1="756" x2="813" y2="804" stroke="#53d9ae" stroke-width="3"/>
+<rect x="806" y="766" width="14" height="26" fill="#53d9ae"/>
+<text x="836" y="772" font-family="Arial" font-size="25" font-weight="bold" fill="white">15 SEC</text>
+<text x="836" y="810" font-family="Arial" font-size="25" fill="#a8d9cf">5,760 candles</text>
+<rect x="785" y="858" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="813" y1="887" x2="813" y2="935" stroke="#53d9ae" stroke-width="3"/>
+<rect x="806" y="897" width="14" height="26" fill="#53d9ae"/>
+<text x="836" y="903" font-family="Arial" font-size="25" font-weight="bold" fill="white">10 SEC</text>
+<text x="836" y="941" font-family="Arial" font-size="25" fill="#a8d9cf">8,640 candles</text>
+<rect x="785" y="989" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="813" y1="1018" x2="813" y2="1066" stroke="#53d9ae" stroke-width="3"/>
+<rect x="806" y="1028" width="14" height="26" fill="#53d9ae"/>
+<text x="836" y="1034" font-family="Arial" font-size="25" font-weight="bold" fill="white">5 SEC</text>
+<text x="836" y="1072" font-family="Arial" font-size="25" fill="#a8d9cf">17,280 candles</text>
+<rect x="785" y="1120" width="320" height="112" rx="13" fill="#142f42" stroke="#36576b" stroke-width="2"/>
+<line x1="813" y1="1149" x2="813" y2="1197" stroke="#53d9ae" stroke-width="3"/>
+<rect x="806" y="1159" width="14" height="26" fill="#53d9ae"/>
+<text x="836" y="1165" font-family="Arial" font-size="25" font-weight="bold" fill="white">1 SEC</text>
+<text x="836" y="1203" font-family="Arial" font-size="25" fill="#a8d9cf">86,400 candles</text>
+<text x="600" y="1605" text-anchor="middle" font-family="Arial" font-size="24" fill="#cce1df">Example: 1 daily candle contains 6 separate 4-hour candles.</text>
+<line x1="600" y1="1672" x2="600" y2="1740" stroke="#45d6a3" stroke-width="12"/>
+<rect x="60" y="1772" width="1080" height="275" rx="24" fill="#132a40" stroke="#36576b" stroke-width="2"/>
+<text x="600" y="1825" text-anchor="middle" font-family="Arial" font-size="31" font-weight="bold" fill="#ffcf69">TIMEFRAMES BIGGER THAN ONE DAY</text>
+<text x="115" y="1884" font-family="Arial" font-size="28" fill="#ffffff">1 WEEK = 7 calendar days</text>
+<text x="115" y="1929" font-family="Arial" font-size="28" fill="#ffffff">1 MONTH = 28–31 calendar days</text>
+<text x="115" y="1974" font-family="Arial" font-size="28" fill="#ffffff">3 MONTHS • 6 MONTHS • 12 MONTHS</text>
+<text x="600" y="2080" text-anchor="middle" font-family="Arial" font-size="22" fill="#c3d3df">Trading sessions, breaks and chart alignment can change candle counts.</text>
+<text x="600" y="2117" text-anchor="middle" font-family="Arial" font-size="22" fill="#c3d3df">TradingView also allows custom intervals; ticks are not time-based.</text>
+<text x="600" y="2155" text-anchor="middle" font-family="Arial" font-size="22" fill="#c3d3df">Counts show time, not real prices or a trading signal.</text>
+</svg>
