@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1940" viewBox="0 0 1200 1940">
+<rect width="1200" height="1940" fill="#071323"/>
+<text x="600" y="80" fill="#ffffff" font-family="Arial" font-size="53" font-weight="bold" text-anchor="middle">ONE CANDLE, MANY TIMEFRAMES</text>
+<text x="600" y="125" fill="#b8c9da" font-family="Arial" font-size="27" text-anchor="middle">A made-up 24-hour example, zoomed in step by step</text>
+<rect x="48" y="160" width="1104" height="310" rx="20" fill="#10243a" stroke="#28435c" stroke-width="2"/>
+<text x="80" y="208" fill="#5ee7c0" font-family="Arial" font-size="29" font-weight="bold">1 DAY</text>
+<text x="80" y="247" fill="#edf4fa" font-family="Arial" font-size="26">One 24-hour candle</text>
+<line x1="600.00" y1="295.52" x2="600.00" y2="416.48" stroke="#ff7180" stroke-width="4"/>
+<rect x="566.00" y="348.85" width="68.00" height="36.14" rx="2" fill="#ff7180"/>
+<text x="600" y="493" fill="#ffcf5c" font-family="Arial" font-size="29" text-anchor="middle">↓</text>
+<rect x="48" y="495" width="1104" height="310" rx="20" fill="#10243a" stroke="#28435c" stroke-width="2"/>
+<text x="80" y="543" fill="#5ee7c0" font-family="Arial" font-size="29" font-weight="bold">4 HOURS</text>
+<text x="80" y="582" fill="#edf4fa" font-family="Arial" font-size="26">One day = 6 four-hour candles</text>
+<rect x="137.7" y="603" width="133.0" height="178" rx="8" fill="#ffcf5c" fill-opacity="0.10" stroke="#ffcf5c" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="204.17" y1="630.52" x2="204.17" y2="689.37" stroke="#41d7a1" stroke-width="4"/>
+<rect x="170.17" y="650.53" width="68.00" height="33.33" rx="2" fill="#41d7a1"/>
+<line x1="362.50" y1="639.87" x2="362.50" y2="733.33" stroke="#ff7180" stroke-width="4"/>
+<rect x="328.50" y="650.53" width="68.00" height="67.91" rx="2" fill="#ff7180"/>
+<line x1="520.83" y1="687.31" x2="520.83" y2="723.91" stroke="#41d7a1" stroke-width="4"/>
+<rect x="486.83" y="694.41" width="68.00" height="24.02" rx="2" fill="#41d7a1"/>
+<line x1="679.17" y1="655.19" x2="679.17" y2="702.54" stroke="#41d7a1" stroke-width="4"/>
+<rect x="645.17" y="678.54" width="68.00" height="15.87" rx="2" fill="#41d7a1"/>
+<line x1="837.50" y1="673.67" x2="837.50" y2="748.33" stroke="#ff7180" stroke-width="4"/>
+<rect x="803.50" y="678.54" width="68.00" height="66.59" rx="2" fill="#ff7180"/>
+<line x1="995.83" y1="705.44" x2="995.83" y2="751.48" stroke="#41d7a1" stroke-width="4"/>
+<rect x="961.83" y="719.99" width="68.00" height="25.14" rx="2" fill="#41d7a1"/>
+<text x="204.2" y="799" fill="#ffcf5c" font-family="Arial" font-size="17" text-anchor="middle">ZOOM BELOW</text>
+<text x="600" y="828" fill="#ffcf5c" font-family="Arial" font-size="29" text-anchor="middle">↓</text>
+<rect x="48" y="830" width="1104" height="310" rx="20" fill="#10243a" stroke="#28435c" stroke-width="2"/>
+<text x="80" y="878" fill="#5ee7c0" font-family="Arial" font-size="29" font-weight="bold">1 HOUR</text>
+<text x="80" y="917" fill="#edf4fa" font-family="Arial" font-size="26">One 4-hour candle = 4 one-hour candles</text>
+<rect x="144.0" y="938" width="199.5" height="178" rx="8" fill="#ffcf5c" fill-opacity="0.10" stroke="#ffcf5c" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="243.75" y1="1005.45" x2="243.75" y2="1086.48" stroke="#41d7a1" stroke-width="4"/>
+<rect x="209.75" y="1010.67" width="68.00" height="64.46" rx="2" fill="#41d7a1"/>
+<line x1="481.25" y1="965.52" x2="481.25" y2="1018.68" stroke="#ff7180" stroke-width="4"/>
+<rect x="447.25" y="1010.67" width="68.00" height="4.36" rx="2" fill="#ff7180"/>
+<line x1="718.75" y1="978.16" x2="718.75" y2="1028.62" stroke="#41d7a1" stroke-width="4"/>
+<rect x="684.75" y="998.31" width="68.00" height="16.71" rx="2" fill="#41d7a1"/>
+<line x1="956.25" y1="986.18" x2="956.25" y2="1045.59" stroke="#ff7180" stroke-width="4"/>
+<rect x="922.25" y="998.31" width="68.00" height="8.33" rx="2" fill="#ff7180"/>
+<text x="243.8" y="1134" fill="#ffcf5c" font-family="Arial" font-size="17" text-anchor="middle">ZOOM BELOW</text>
+<text x="600" y="1163" fill="#ffcf5c" font-family="Arial" font-size="29" text-anchor="middle">↓</text>
+<rect x="48" y="1165" width="1104" height="310" rx="20" fill="#10243a" stroke="#28435c" stroke-width="2"/>
+<text x="80" y="1213" fill="#5ee7c0" font-family="Arial" font-size="29" font-weight="bold">15 MINUTES</text>
+<text x="80" y="1252" fill="#edf4fa" font-family="Arial" font-size="26">One 1-hour candle = 4 fifteen-minute candles</text>
+<rect x="144.0" y="1273" width="199.5" height="178" rx="8" fill="#ffcf5c" fill-opacity="0.10" stroke="#ffcf5c" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="243.75" y1="1369.86" x2="243.75" y2="1421.48" stroke="#41d7a1" stroke-width="4"/>
+<rect x="209.75" y="1391.79" width="68.00" height="12.75" rx="2" fill="#41d7a1"/>
+<line x1="481.25" y1="1311.24" x2="481.25" y2="1404.93" stroke="#41d7a1" stroke-width="4"/>
+<rect x="447.25" y="1315.51" width="68.00" height="76.28" rx="2" fill="#41d7a1"/>
+<line x1="718.75" y1="1300.52" x2="718.75" y2="1358.00" stroke="#ff7180" stroke-width="4"/>
+<rect x="684.75" y="1315.51" width="68.00" height="42.49" rx="2" fill="#ff7180"/>
+<line x1="956.25" y1="1306.86" x2="956.25" y2="1361.21" stroke="#41d7a1" stroke-width="4"/>
+<rect x="922.25" y="1308.31" width="68.00" height="49.69" rx="2" fill="#41d7a1"/>
+<text x="243.8" y="1469" fill="#ffcf5c" font-family="Arial" font-size="17" text-anchor="middle">ZOOM BELOW</text>
+<text x="600" y="1498" fill="#ffcf5c" font-family="Arial" font-size="29" text-anchor="middle">↓</text>
+<rect x="48" y="1500" width="1104" height="310" rx="20" fill="#10243a" stroke="#28435c" stroke-width="2"/>
+<text x="80" y="1548" fill="#5ee7c0" font-family="Arial" font-size="29" font-weight="bold">1 MINUTE</text>
+<text x="80" y="1587" fill="#edf4fa" font-family="Arial" font-size="26">One 15-minute candle = 15 one-minute candles</text>
+<line x1="156.67" y1="1716.77" x2="156.67" y2="1756.48" stroke="#ff7180" stroke-width="4"/>
+<rect x="139.25" y="1716.77" width="34.83" height="39.71" rx="2" fill="#ff7180"/>
+<line x1="220.00" y1="1755.20" x2="220.00" y2="1756.48" stroke="#41d7a1" stroke-width="4"/>
+<rect x="202.58" y="1755.20" width="34.83" height="4.00" rx="2" fill="#41d7a1"/>
+<line x1="283.33" y1="1738.09" x2="283.33" y2="1755.20" stroke="#41d7a1" stroke-width="4"/>
+<rect x="265.92" y="1738.09" width="34.83" height="17.12" rx="2" fill="#41d7a1"/>
+<line x1="346.67" y1="1727.30" x2="346.67" y2="1738.09" stroke="#41d7a1" stroke-width="4"/>
+<rect x="329.25" y="1727.30" width="34.83" height="10.79" rx="2" fill="#41d7a1"/>
+<line x1="410.00" y1="1698.96" x2="410.00" y2="1727.30" stroke="#41d7a1" stroke-width="4"/>
+<rect x="392.58" y="1698.96" width="34.83" height="28.34" rx="2" fill="#41d7a1"/>
+<line x1="473.33" y1="1689.71" x2="473.33" y2="1698.96" stroke="#41d7a1" stroke-width="4"/>
+<rect x="455.92" y="1689.71" width="34.83" height="9.26" rx="2" fill="#41d7a1"/>
+<line x1="536.67" y1="1682.89" x2="536.67" y2="1689.71" stroke="#41d7a1" stroke-width="4"/>
+<rect x="519.25" y="1682.89" width="34.83" height="6.82" rx="2" fill="#41d7a1"/>
+<line x1="600.00" y1="1666.37" x2="600.00" y2="1682.89" stroke="#41d7a1" stroke-width="4"/>
+<rect x="582.58" y="1666.37" width="34.83" height="16.51" rx="2" fill="#41d7a1"/>
+<line x1="663.33" y1="1663.22" x2="663.33" y2="1666.37" stroke="#41d7a1" stroke-width="4"/>
+<rect x="645.92" y="1663.22" width="34.83" height="4.00" rx="2" fill="#41d7a1"/>
+<line x1="726.67" y1="1663.22" x2="726.67" y2="1669.09" stroke="#ff7180" stroke-width="4"/>
+<rect x="709.25" y="1663.22" width="34.83" height="5.87" rx="2" fill="#ff7180"/>
+<line x1="790.00" y1="1658.98" x2="790.00" y2="1669.09" stroke="#41d7a1" stroke-width="4"/>
+<rect x="772.58" y="1658.98" width="34.83" height="10.11" rx="2" fill="#41d7a1"/>
+<line x1="853.33" y1="1644.53" x2="853.33" y2="1658.98" stroke="#41d7a1" stroke-width="4"/>
+<rect x="835.92" y="1644.53" width="34.83" height="14.45" rx="2" fill="#41d7a1"/>
+<line x1="916.67" y1="1635.52" x2="916.67" y2="1644.53" stroke="#41d7a1" stroke-width="4"/>
+<rect x="899.25" y="1635.52" width="34.83" height="9.02" rx="2" fill="#41d7a1"/>
+<line x1="980.00" y1="1635.52" x2="980.00" y2="1656.57" stroke="#ff7180" stroke-width="4"/>
+<rect x="962.58" y="1635.52" width="34.83" height="21.05" rx="2" fill="#ff7180"/>
+<line x1="1043.33" y1="1656.57" x2="1043.33" y2="1686.90" stroke="#ff7180" stroke-width="4"/>
+<rect x="1025.92" y="1656.57" width="34.83" height="30.34" rx="2" fill="#ff7180"/>
+<text x="600" y="1870" fill="#b8c9da" font-family="Arial" font-size="25" text-anchor="middle">Gold outline = the candle expanded on the next row</text>
+<text x="600" y="1910" fill="#b8c9da" font-family="Arial" font-size="22" text-anchor="middle">Green = close higher • Red = close lower • Not live prices</text>
+</svg>
