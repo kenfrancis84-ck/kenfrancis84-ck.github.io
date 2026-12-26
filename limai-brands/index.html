@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="description" content="LIMAI BRANDS offers designs, prints, branding and creative solutions in Kampala. Contact the shop for details.">
+  <title>LIMAI BRANDS | Kampala</title>
+  <style>
+
+
+    :root{
+      color-scheme:light;
+      --font-body:'Rethink Sans',ui-sans-serif,system-ui,sans-serif;
+      --font-display:Georgia,'Times New Roman',serif;
+      --paper:#dedbbf;
+      --surface:#f4f1e2;
+      --ink:#24232c;
+      --muted:#5c554f;
+      --soft:#73675e;
+      --line:#ded8cf;
+      --accent:#a65f45;
+      --accent-strong:#793e2e;
+      --accent-wash:#eee3d9;
+      --radius:18px;
+      --shadow:0 10px 32px rgba(38,30,24,.08);
+      --gutter:clamp(20px,5vw,72px);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+    a{color:var(--accent-strong);text-underline-offset:4px;text-decoration-thickness:1px}
+    a:hover{text-decoration-thickness:2px}
+    a:focus-visible,summary:focus-visible{outline:3px solid #9b624a;outline-offset:4px;border-radius:4px}
+    .skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:5}
+    .skip:focus{top:12px}
+    .shell{width:min(1320px,100%);margin:0 auto;padding-inline:var(--gutter)}
+    .site-header{border-bottom:1px solid rgba(36,35,44,.14);background:var(--paper)}
+    .header-row{position:relative;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-block:12px}
+    .wordmark{color:var(--ink);text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.075em}
+    .wordmark img{display:block;width:180px;max-width:44vw;height:auto;border-radius:8px}
+    .desktop-nav{display:flex;align-items:center;gap:clamp(20px,3vw,42px)}
+    .desktop-nav a,.mobile-menu a{font-size:14px;color:var(--ink);text-decoration:none}
+    .desktop-nav .nav-cta{padding:10px 16px;background:var(--ink);border-radius:999px;color:#fff}
+    .mobile-menu{display:none;position:relative}
+    .mobile-menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;background:var(--surface)}
+    .mobile-menu summary::-webkit-details-marker{display:none}
+    .mobile-menu nav{position:absolute;z-index:3;right:0;top:calc(100% + 10px);width:220px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:grid;gap:2px}
+    .mobile-menu nav a{padding:10px 12px;border-radius:8px}
+    .mobile-menu nav a:hover{background:var(--accent-wash)}
+    .hero{padding-block:clamp(48px,8vw,104px) clamp(56px,9vw,112px)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(300px,.96fr);align-items:center;gap:clamp(40px,8vw,112px)}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent-strong);font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase}
+    .eyebrow::before{content:"";width:27px;height:1px;background:var(--accent)}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:650px;margin:24px 0 28px;font:400 clamp(54px,8vw,112px)/.95 var(--font-display);letter-spacing:-.055em}
+    h1 em{font-style:normal;color:var(--ink)}
+    .hero-copy{max-width:520px;color:var(--muted);font-size:clamp(17px,1.5vw,19px);line-height:1.65}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .18s ease,background .18s ease}
+    .button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--ink);color:#fff}
+    .button-primary:hover{background:#39322c}
+    .button-secondary{border:1px solid #9d9287;color:var(--ink);background:transparent}
+    .small-note{margin:17px 0 0;color:var(--soft);font-size:13px}
+    .hero-visual{position:relative;max-width:520px;margin:0 0 0 auto;width:100%}
+    .photo-frame{overflow:hidden;aspect-ratio:4/4.6;border-radius:26px;background:#a65f45;box-shadow:none}
+    .photo-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 54%}
+    .photo-caption{display:flex;justify-content:flex-end;margin:12px 4px 0;color:var(--muted);font-size:12px}
+    .photo-caption a{color:var(--muted)}
+    .section{padding-block:clamp(60px,9vw,112px);border-top:1px solid var(--line)}
+    .section-heading{max-width:680px;margin-bottom:38px}
+    h2{margin-bottom:14px;font:500 clamp(31px,4.5vw,50px)/1.12 var(--font-display);letter-spacing:-.04em}
+    .section-heading p{max-width:620px;margin-bottom:0;color:var(--muted);font-size:17px}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,8vw,110px);align-items:start}
+    .about-label{color:var(--accent-strong);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+    .about-copy{max-width:700px;color:var(--muted);font-size:17px}
+    .about-copy p:last-child{margin-bottom:0}
+    .service-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 48px}
+    .service-tile{padding:20px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font:500 21px/1.2 var(--font-display)}
+    @media(max-width:760px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-tile{font-size:19px}}
+    .showroom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .showroom-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+    .showroom-card img{display:block;width:100%;height:270px;object-fit:cover}
+    .showroom-body{padding:22px}
+    .showroom-body h3{margin:0 0 8px;font:600 21px/1.2 var(--font-display)}
+    .showroom-body p{color:var(--muted);margin:0 0 16px}
+    .showroom-body a{font-weight:600}
+    .showroom-note{margin:25px 0 0;color:var(--muted);font-size:14px;max-width:850px}
+    @media(max-width:760px){.showroom-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.showroom-card img{height:clamp(150px,42vw,220px)}.showroom-body{padding:14px}.showroom-body h3{font-size:18px}.showroom-body p,.showroom-body a{font-size:14px;overflow-wrap:anywhere}}
+    .contact-section{background:#eae3d9}
+    .contact-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(34px,8vw,100px);align-items:start}
+    .contact-intro p{max-width:440px;color:var(--muted);font-size:17px}
+    .contact-card{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid rgba(50,40,30,.08);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .contact-item{padding:24px;border-bottom:1px solid var(--line)}
+    .contact-item:nth-child(odd){border-right:1px solid var(--line)}
+    .contact-item:nth-last-child(-n+2){border-bottom:0}
+    .contact-item h3{margin:0 0 8px;font:600 14px/1.4 var(--font-body);color:var(--muted)}
+    .contact-item p{margin:0;color:var(--ink)}
+    .contact-item .detail{font-size:18px;font-weight:600;line-height:1.45}
+    .contact-item .support{margin-top:6px;color:var(--muted);font-size:13px}
+    .contact-bottom{margin-top:24px}
+    .footer{padding-block:24px 34px;color:var(--muted);font-size:13px}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .footer p{margin:0}
+    @media(max-width:760px){
+      .header-row{min-height:72px}
+      .desktop-nav{display:none}
+      .mobile-menu{display:block;position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%)}
+      .hero-grid{grid-template-columns:1fr;gap:38px}
+      .hero-text{max-width:640px}
+      h1{max-width:580px}
+      .hero-visual{max-width:500px;margin:0 auto}
+      .photo-frame{aspect-ratio:1/1.05;border-radius:22px}
+      .about-grid,.contact-layout{grid-template-columns:1fr;gap:18px}
+      .section-heading{margin-bottom:28px}
+    }
+    @media(max-width:480px){
+      :root{--gutter:20px}
+      .hero{padding-top:48px}
+      .hero-actions{display:grid;grid-template-columns:1fr}
+      .button{width:100%}
+      .contact-card{grid-template-columns:1fr}
+      .contact-item{padding:20px}
+      .contact-item:nth-child(odd){border-right:0}
+      .contact-item:nth-last-child(2){border-bottom:1px solid var(--line)}
+      .contact-item:last-child{border-bottom:0}
+      .footer-row{align-items:flex-start;flex-direction:column;gap:8px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+    }
+  </style>
+<link rel="canonical" href="https://kenfrancis84-ck.github.io/limai-brands/">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="wordmark" href="#top" aria-label="LIMAI BRANDS home"><img src="limai-logo-blended.png" alt="LIMAI BRANDS: Designs That Speak, Prints That Last"></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#showroom">Showroom</a>
+        <a href="#story">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://wa.me/256702848492" target="_blank" rel="noopener">WhatsApp the shop</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation menu">Menu</summary>
+        <nav aria-label="Mobile navigation">
+          <a href="#showroom">Products &amp; services</a>
+          <a href="#story">About LIMAI BRANDS</a>
+          <a href="#contact">Contact and location</a>
+          <a href="https://wa.me/256702848492" target="_blank" rel="noopener">WhatsApp the shop</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="eyebrow">Design · Print · Branding · Kampala</div>
+          <h1 id="hero-title">Designs <em>&amp; Creative Prints</em></h1>
+          <p class="hero-copy">Designs that speak, prints that last. We design, print, brand, and offer clothing and all sorts of fashion and design.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://wa.me/256702848492" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <a class="button button-secondary" href="https://www.instagram.com/limai_clothing/" target="_blank" rel="noopener">Visit Instagram</a>
+          </div>
+          <p class="small-note">Contact the shop for current availability and prices.</p>
+        </div>
+        <figure class="hero-visual">
+          <div class="photo-frame"><img src="limai-printing.jpg" alt="Clothing and a printing workbench shown in the shop’s Google listing"></div>
+          <figcaption class="photo-caption">Photo from Google listing · details to be confirmed</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section" id="showroom" aria-labelledby="showroom-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div class="about-label">Explore LIMAI</div>
+          <h2 id="showroom-title">Products &amp; services showroom</h2>
+          <p>We design, print, brand, and offer clothing and all sorts of fashion and design.</p>
+        </div>
+        <div class="service-grid" aria-label="Services offered">
+          <div class="service-tile">Design</div>
+          <div class="service-tile">Printing</div>
+          <div class="service-tile">Branding</div>
+          <div class="service-tile">Clothing</div>
+          <div class="service-tile">Fashion &amp; design</div>
+        </div>
+        <div class="section-heading"><h2>Explore the showroom</h2><p>Browse showcased designs and ask the shop about items and custom orders.</p></div>
+        <div class="showroom-grid">
+          <article class="showroom-card">
+            <img src="limai-hello-kitty-tumbler.jpg" alt="Red handled tumbler featuring a Hello Kitty design" loading="lazy">
+            <div class="showroom-body"><h3>Hello Kitty tumbler</h3><p>Ask the shop about tumbler designs and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20tumblers." target="_blank" rel="noopener">Ask about tumblers →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-bracelets.jpg" alt="Metal bracelets personalised with names" loading="lazy">
+            <div class="showroom-body"><h3>Personalised bracelets</h3><p>Ask the shop about bracelet designs and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20personalised%20bracelets." target="_blank" rel="noopener">Ask about bracelets →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-belts.jpg" alt="Black and white belts with decorative metal buckles" loading="lazy">
+            <div class="showroom-body"><h3>Belts &amp; accessories</h3><p>Ask the shop about belt styles and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20belts." target="_blank" rel="noopener">Ask about belts →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-santa-shirt.jpg" alt="Green T-shirt featuring Santa and Christmas gifts" loading="lazy">
+            <div class="showroom-body"><h3>Santa T-shirt design</h3><p>Ask the shop about T-shirt designs and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20T-shirt%20designs." target="_blank" rel="noopener">Ask about T-shirts →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-christmas-shirt.jpg" alt="Black T-shirt with a Merry Christmas design" loading="lazy">
+            <div class="showroom-body"><h3>Christmas T-shirt design</h3><p>Ask the shop about T-shirt designs and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20T-shirt%20designs." target="_blank" rel="noopener">Ask about T-shirts →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-couple-portrait.jpg" alt="Framed black-and-white portrait of two people" loading="lazy">
+            <div class="showroom-body"><h3>Portrait artwork</h3><p>Ask the shop about portrait designs and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20framed%20portraits." target="_blank" rel="noopener">Ask about portraits →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-framed-portrait.jpg" alt="Framed black-and-white portrait artwork" loading="lazy">
+            <div class="showroom-body"><h3>Framed portraits</h3><p>Ask the shop about portrait designs and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20framed%20portraits." target="_blank" rel="noopener">Ask about portraits →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-keyrings.jpg" alt="Number plate style keyrings with Ugandan flag details" loading="lazy">
+            <div class="showroom-body"><h3>Number plate keyrings</h3><p>Ask about personalised number plate style keyrings and available designs.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20number%20plate%20keyrings." target="_blank" rel="noopener">Ask about keyrings →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-red-jerseys.jpg" alt="Red and white football jerseys personalised with names and numbers" loading="lazy">
+            <div class="showroom-body"><h3>Personalised jerseys</h3><p>Ask the shop about jersey designs and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20personalised%20jerseys." target="_blank" rel="noopener">Ask about jerseys →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-showcase-jerseys.jpg" alt="Blue and white football jerseys personalised with names and numbers" loading="lazy">
+            <div class="showroom-body"><h3>Clothing &amp; jerseys</h3><p>Explore clothing and ask about sizes, styles and jersey orders.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20clothing%20and%20jerseys." target="_blank" rel="noopener">Ask about clothing →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-printing.jpg" alt="A workbench with clothing and a UV printing sign, shown in a Google listing photo" loading="lazy">
+            <div class="showroom-body"><h3>Printing &amp; branding</h3><p>Have a design in mind? Ask the shop which printing and branding services are available.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20printing%20and%20branding." target="_blank" rel="noopener">Ask about printing →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-bonnet-pink.jpg" alt="White and pink personalised bonnet with a bow" loading="lazy">
+            <div class="showroom-body"><h3>Personalised bonnets</h3><p>Ask the shop about bonnet designs and available options.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20personalised%20bonnets." target="_blank" rel="noopener">Ask about bonnets →</a></div>
+          </article>
+          <article class="showroom-card">
+            <img src="limai-bonnet-custom.jpg" alt="Blue and pink personalised bonnet with a name on the front" loading="lazy">
+            <div class="showroom-body"><h3>Custom bonnets</h3><p>Ask about bonnet designs, customization and placing an order.</p><a href="https://wa.me/256702848492?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20custom%20bonnets." target="_blank" rel="noopener">Ask about bonnets →</a></div>
+          </article>
+        </div>
+        <p class="showroom-note">Some images are from the Google business listing; others were supplied for this showcase. Confirm current stock, options and prices with the shop.</p>
+      </div>
+    </section>
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="shell about-grid">
+        <div>
+          <div class="about-label">About the shop</div>
+          <h2 id="story-title">A personal touch, in Kampala.</h2>
+        </div>
+        <div class="about-copy">
+          <p>LIMAI BRANDS is on Ben Kiwanuka Street in Kampala. We design, print, brand, and offer clothing and all sorts of fashion and design. Visit Instagram or contact the shop to find out more.</p>
+          <p>Ask the shop about its current collection, ordering and prices.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="management" aria-labelledby="management-title">
+      <div class="shell about-grid">
+        <div><div class="about-label">Our team</div><h2 id="management-title">Management</h2></div>
+        <div class="about-copy"><p><strong>Jamil LIMAI</strong></p></div>
+      </div>
+    </section>
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-layout">
+        <div class="contact-intro">
+          <div class="about-label">Get in touch</div>
+          <h2 id="contact-title">Find LIMAI BRANDS.</h2>
+          <p>Call or WhatsApp the shop with questions about what is currently available.</p>
+          <div class="contact-bottom">
+            <a class="button button-primary" href="https://wa.me/256702848492" target="_blank" rel="noopener">Start a WhatsApp chat</a>
+          </div>
+        </div>
+        <div class="contact-card" aria-label="LIMAI BRANDS contact details">
+          <div class="contact-item">
+            <h3>Call</h3>
+            <p class="detail"><a href="tel:+256702848492" target="_blank" rel="noopener">0702 848492</a></p>
+            <p class="support">Phone number listed for the shop</p>
+          </div>
+          <div class="contact-item">
+            <h3>WhatsApp</h3>
+            <p class="detail"><a href="https://wa.me/256702848492" target="_blank" rel="noopener">Message LIMAI BRANDS</a></p>
+            <p class="support">Ask the shop directly</p>
+          </div>
+          <div class="contact-item">
+            <h3>Address</h3>
+            <p class="detail">Ben Kiwanuka Street</p>
+            <p class="support">Kampala, Uganda</p>
+          </div>
+          <div class="contact-item">
+            <h3>Map</h3>
+            <p class="detail"><a href="https://www.google.com/maps/search/?api=1&amp;query=LIMAI%20BRANDS%20Ben%20Kiwanuka%20Street%20Kampala" target="_blank" rel="noopener">Search on Google Maps</a></p>
+            <p class="support">Street-level address only</p>
+          </div>
+          <div class="contact-item">
+            <h3>Instagram</h3>
+            <p class="detail"><a href="https://www.instagram.com/limai_clothing/" target="_blank" rel="noopener">@limai_clothing</a></p>
+            <p class="support">Explore the brand</p>
+          </div>
+          <div class="contact-item">
+            <h3>Details</h3>
+            <p class="detail">Confirm with the shop</p>
+            <p class="support">Range and prices may change</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-row">
+      <p>LIMAI BRANDS · Kampala</p>
+      <p>Website concept draft — business details to be confirmed directly with the shop.</p>
+    </div>
+  </footer>
+</body>
+</html>
