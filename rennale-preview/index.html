@@ -38,7 +38,7 @@ footer{text-align:center;padding:20px;opacity:.8}
 .hero h1{font-size:42px}
 }
 
-/* Soft, image-free liquid-glass treatment */
+/* Frosted glass panels over realistic nature backgrounds */
 body{background:radial-gradient(ellipse at 12% 18%,rgba(118,190,166,.48),transparent 36%),radial-gradient(ellipse at 90% 52%,rgba(188,138,107,.46),transparent 40%),radial-gradient(ellipse at 28% 86%,rgba(83,150,125,.65),transparent 39%),linear-gradient(135deg,#123e32,#2d6858 48%,#554237);background-attachment:fixed;color:white}
 .hero{min-height:480px;background:linear-gradient(130deg,rgba(20,77,59,.55),rgba(61,47,37,.35));border-bottom:1px solid rgba(255,255,255,.2)}
 .hero h1{text-shadow:0 3px 20px rgba(0,0,0,.22)}
@@ -50,6 +50,12 @@ body{background:radial-gradient(ellipse at 12% 18%,rgba(118,190,166,.48),transpa
 @media(max-width:800px){.hero p{margin-left:auto;margin-right:auto}.features{padding:16px}}
 
 .glass-accent span{display:block;width:92px;height:92px;border-radius:50%;margin:auto;background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.48);box-shadow:inset 0 2px 4px rgba(255,255,255,.38),0 14px 28px rgba(0,0,0,.15)}
+
+/* Keep photos behind the design, never inside the boxes. */
+body{background:linear-gradient(rgba(10,48,36,.64),rgba(10,48,36,.64)),url("https://rk3qhaxm7bobfvvgnyremmpl6a.content.toqi.life/v/1/forest-rennale.jpg") center/cover fixed}
+.hero{background:linear-gradient(100deg,rgba(14,58,43,.76),rgba(30,51,34,.46)),url("https://rk3qhaxm7bobfvvgnyremmpl6a.content.toqi.life/v/1/rennale-nature-1.jpg") center/cover}
+.features>div,.grid .card{background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.08))!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+@media(max-width:800px){body{background-attachment:scroll}.hero{background-position:center}}
 </style>
 </head>
 <body>
