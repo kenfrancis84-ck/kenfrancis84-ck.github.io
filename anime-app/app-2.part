@@ -1,0 +1,84 @@
+/span></button>' +
+      (saved ? '<span class="card-status">' + NoirCore.escapeHTML(saved.status) + (saved.status === 'Watching' ? ' · EP ' + saved.episode : '') + '</span>' : '') + '</div></article>';
+  }
+  function renderWatchlist() {
+    var rows = Object.keys(watchlist).map(function (key) { return watchlist[key]; }).sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+    els.grid.innerHTML = rows.length ? rows.map(function (row) { return cardHTML(row.anime); }).join('') : '<div class="empty-state"><strong>Your list is waiting.</strong>Save anime with the + button, then track its status and episodes here.</div>';
+    bindPosterFallbacks(els.grid);
+  }
+  function bindPosterFallbacks(container) {
+    Array.prototype.forEach.call(container.querySelectorAll('img'), function (img) {
+      img.addEventListener('error', function () {
+        var fallback = document.createElement('div');
+        fallback.className = 'poster-fallback';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = 'NO IMAGE';
+        if (img.parentNode) img.parentNode.replaceChild(fallback, img);
+      }, { once: true });
+    });
+  }
+  function toggleSave(id) {
+    var key = String(id);
+    if (watchlist[key]) {
+      delete watchlist[key];
+      persist();
+      toast('Removed from My list');
+    } else {
+      var anime = state.items.find(function (item) { return item.id === Number(id); });
+      if (!anime && state.selected && state.selected.id === Number(id)) anime = state.selected;
+      if (!anime) return;
+      watchlist[key] = { id: anime.id, anime: anime, status: 'Plan to watch', episode: 0, updatedAt: Date.now() };
+      persist();
+      toast('Added to My list');
+    }
+    renderCatalog();
+    if (state.selected && Number(state.selected.id) === Number(id) && els.dialog.open) { renderDetail(state.selected); loadStreams(Number(id)); }
+  }
+  function setTracking(id, status, episode) {
+    var row = watchlist[String(id)];
+    if (!row) return;
+    row.status = ['Plan to watch', 'Watching', 'Completed', 'On hold', 'Dropped'].indexOf(status) >= 0 ? status : 'Plan to watch';
+    row.episode = Math.max(0, Math.min(99999, parseInt(episode, 10) || 0));
+    row.updatedAt = Date.now();
+    persist();
+    renderCatalog();
+    toast('Progress saved on this device');
+  }
+  function openDetails(id) {
+    var base = state.items.find(function (item) { return item.id === Number(id); }) || (watchlist[String(id)] && watchlist[String(id)].anime);
+    if (!base) return;
+    state.selected = base;
+    els.detail.innerHTML = '<div class="detail-loading" role="status">Loading anime details…</div>';
+    if (!els.dialog.open) els.dialog.showModal();
+    loadDetails(base);
+  }
+  async function loadDetails(base) {
+    var id = base.id;
+    var timeout = withTimeout(16000);
+    try {
+      var data = await request('/anime/' + encodeURIComponent(String(id)) + '/full', timeout.signal);
+      if (!els.dialog.open || !state.selected || state.selected.id !== id) return;
+      var full = NoirCore.normalizeAnime(data) || base;
+      full.externalUrl = safeExternal(data.url);
+      state.selected = full;
+      renderDetail(full);
+      loadStreams(full.id);
+    } catch (error) {
+      if (!els.dialog.open || !state.selected || state.selected.id !== id) return;
+      renderDetail(base, error.message || 'Full details are unavailable right now.');
+      loadStreams(id);
+    } finally { timeout.done(); }
+  }
+  function safeExternal(url) {
+    try { var parsed = new URL(url); if (parsed.protocol === 'https:' && !parsed.username && !parsed.password && /(^|\.)myanimelist\.net$/i.test(parsed.hostname)) return parsed.href; } catch (e) {}
+    return '';
+  }
+  function renderDetail(anime, errorMessage) {
+    var saved = watchlist[String(anime.id)];
+    var genres = anime.genres.length ? anime.genres : [];
+    var poster = anime.image ? '<img class="detail-poster" src="' + NoirCore.escapeHTML(anime.image) + '" alt="' + NoirCore.escapeHTML(anime.title + ' poster') + '">' : '<div class="detail-poster poster-fallback" aria-hidden="true">NO IMAGE</div>';
+    var title = NoirCore.escapeHTML(anime.title);
+    var tags = genres.map(function (genre) { return '<span class="tag">' + NoirCore.escapeHTML(genre) + '</span>'; }).join('');
+    var tracking = saved ? '<div class="detail-tracking"><label for="trackingStatus">Status</label><select id="trackingStatus" data-track-status="' + anime.id + '">' + ['Plan to watch', 'Watching', 'Completed', 'On hold', 'Dropped'].map(function (option) { return '<option' + (saved.status === option ? ' selected' : '') + '>' + option + '</option>'; }).join('') + '</select><label for="episodeInput">Episode</label><input id="episodeInput" data-track-episode="' + anime.id + '" type="number" min="0" max="99999" inputmode="numeric" value="' + saved.episode + '" aria-label="Current episode"><button class="outline-btn" type="button" data-save-progress="' + anime.id + '">Save progress</button></div>' : '';
+    els.detail.innerHTML = '<div class="detail-hero">' + poster + '<div><p class="eyebrow">' + NoirCore.escapeHTML(safeText(anime.type, 'ANIME').toUpperCase()) + '</p><h2 class="detail-title" id="detailTitle">' + title + '</h2><p class="detail-alt">' + (anime.altTitle !== anime.title ? NoirCore.escapeHTML(anime.altTitle) : '') + '</p><div class="detail-tags">' + tags + '</div><div class="detail-stats"><div><strong>' + (anime.score === null ? '—' : anime.score.toFixed(1)) + '</strong> <span>score</span></div><div><strong>' + (anime.episodes === null ? 'TBA' : anime.episodes) + '</strong> <span>episodes</span></div><div><strong>' + NoirCore.escapeHTML(formatYear(anime)) + '</strong> <span>year</span></div></div><p class="detail-summary">' + NoirCore.escapeHTML(anime.synopsis || 'No synopsis available.') + '</p><div class="detail-actions">' + (saved ? '<button class="outline-btn" type="button" data-save-id="' + anime.id + '">Remove from My list</button>' : '<button class="primary-btn" type="button" data-save-id="' + anime.id + '">Add to My list</button>') + (anime.externalUrl ? '<a class="outline-btn" href="' + NoirCore.escapeHTML(anime.externalUrl) + '" target="_blank" rel="noopener noreferrer">Jikan details ↗</a>' : '') + '</div>' + tracking + (errorMessage ? '<p class="detail-alt" role="status">' + NoirCore.escapeHTML(errorMessage) + '</p>' : '') + '</div></div>' +
+      '<section class="detail-section"><h3>Trailer preview</h3><p>Starts only when you choose to play. Trailer availability depend
