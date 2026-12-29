@@ -1,0 +1,94 @@
+s on the rights holder and region.</p><div id="trailerArea">' + (anime.trailerId ? '<button class="outline-btn" type="button" data-play-trailer="' + NoirCore.escapeHTML(anime.trailerId) + '">▶ Play YouTube trailer</button>' : '<p>No YouTube trailer is listed for this title.</p>') + '</div></section>' +
+      '<section class="detail-section"><h3>Where to watch</h3><p>Provider listings can change; availability varies by region. NOIR ANIME does not host full episodes.</p><div id="streamsArea"><p>Checking listed providers…</p></div></section>';
+    var img = els.detail.querySelector('.detail-poster[src]');
+    if (img) img.addEventListener('error', function () { var fallback = document.createElement('div'); fallback.className = 'detail-poster poster-fallback'; fallback.textContent = 'NO IMAGE'; img.replaceWith(fallback); }, { once: true });
+  }
+  async function loadStreams(id) {
+    var area = $('streamsArea');
+    if (!area || !els.dialog.open) return;
+    var timeout = withTimeout(12000);
+    try {
+      var data = await request('/anime/' + encodeURIComponent(String(id)) + '/streaming', timeout.signal);
+      if (!els.dialog.open || !state.selected || state.selected.id !== id) return;
+      var links = NoirCore.normalizeStreams(data);
+      if (!links.length) { area.innerHTML = '<p>No provider links are listed for this title. Check official services in your region.</p>'; return; }
+      area.innerHTML = '<div class="stream-list">' + links.map(function (item) { return '<a class="stream-link" href="' + NoirCore.escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer">' + NoirCore.escapeHTML(item.name) + ' ↗</a>'; }).join('') + '</div>';
+    } catch (error) {
+      if (els.dialog.open && state.selected && state.selected.id === id) area.innerHTML = '<p>Provider links could not be loaded. Availability varies by region.</p>';
+    } finally { timeout.done(); }
+  }
+  function playTrailer(id) {
+    if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+    var area = $('trailerArea');
+    if (!area) return;
+    var frame = document.createElement('iframe');
+    frame.className = 'trailer-frame';
+    frame.title = 'YouTube anime trailer';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+    frame.loading = 'lazy';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.referrerPolicy = 'no-referrer';
+    frame.allowFullscreen = true;
+    area.replaceChildren(frame);
+  }
+  function bindEvents() {
+    els.grid.addEventListener('click', function (event) {
+      var save = event.target.closest('[data-save-id]');
+      if (save) { event.stopPropagation(); toggleSave(save.getAttribute('data-save-id')); return; }
+      var open = event.target.closest('[data-open-id]');
+      if (open) { openDetails(open.getAttribute('data-open-id')); return; }
+      var card = event.target.closest('[data-anime-id]');
+      if (card) openDetails(card.getAttribute('data-anime-id'));
+    });
+    els.detail.addEventListener('click', function (event) {
+      var save = event.target.closest('[data-save-id]');
+      if (save) { toggleSave(save.getAttribute('data-save-id')); return; }
+      var play = event.target.closest('[data-play-trailer]');
+      if (play) { playTrailer(play.getAttribute('data-play-trailer')); return; }
+      var saveProgress = event.target.closest('[data-save-progress]');
+      if (saveProgress) {
+        var id = saveProgress.getAttribute('data-save-progress');
+        setTracking(id, $('trackingStatus').value, $('episodeInput').value);
+      }
+    });
+    els.tabs.forEach(function (tab) { tab.addEventListener('click', function () {
+      state.view = tab.getAttribute('data-view') === 'watchlist' ? 'watchlist' : 'discover';
+      els.tabs.forEach(function (button) { button.classList.toggle('active', button === tab); button.setAttribute('aria-pressed', String(button === tab)); });
+      els.sectionTitle.textContent = state.view === 'watchlist' ? 'Your watchlist' : (state.query ? 'Search results' : 'Popular right now');
+      els.sectionEyebrow.textContent = state.view === 'watchlist' ? 'SAVED ON THIS DEVICE' : (state.query ? 'FIND YOUR NEXT FAVORITE' : 'CURATED FOR YOU');
+      els.searchInput.disabled = state.view === 'watchlist';
+      els.searchInput.setAttribute('aria-label', state.view === 'watchlist' ? 'Search unavailable while viewing My list' : 'Search anime titles');
+      renderCatalog();
+    }); });
+    els.searchInput.addEventListener('input', function () {
+      state.query = els.searchInput.value.trim();
+      state.page = 1;
+      els.clearSearch.hidden = !els.searchInput.value;
+      els.sectionTitle.textContent = state.query ? 'Search results' : 'Popular right now';
+      if (state.view !== 'discover') return;
+      clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(loadCatalog, state.query ? 450 : 100);
+    });
+    els.searchInput.addEventListener('keydown', function (event) { if (event.key === 'Enter') { clearTimeout(state.searchTimer); loadCatalog(); } });
+    els.clearSearch.addEventListener('click', function () { els.searchInput.value = ''; els.searchInput.dispatchEvent(new Event('input')); els.searchInput.focus(); });
+    els.retry.addEventListener('click', loadCatalog);
+    $('closeDetail').addEventListener('click', function () { els.dialog.close(); });
+    els.dialog.addEventListener('click', function (event) { if (event.target === els.dialog) els.dialog.close(); });
+    window.addEventListener('keydown', function (event) { if (event.key === 'Escape' && els.dialog.open) els.dialog.close(); });
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault(); state.deferredInstall = event; els.install.hidden = false;
+    });
+    els.install.addEventListener('click', async function () {
+      if (!state.deferredInstall) return;
+      state.deferredInstall.prompt();
+      await state.deferredInstall.userChoice;
+      state.deferredInstall = null; els.install.hidden = true;
+    });
+    $('updateBtn').addEventListener('click', function () {
+      if (window.noirWaitingWorker) window.noirWaitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    });
+  }
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (registration) {
+      if (registration.wait
