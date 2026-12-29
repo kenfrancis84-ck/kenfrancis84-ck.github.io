@@ -18,5 +18,5 @@ ing) showUpdate(registration.waiting);
     els.tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
     bindEvents(); updateCount(); renderCatalog(); loadCatalog(); registerServiceWorker();
   }
-  document.addEventListener('DOMContentLoaded', init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
