@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var API = 'https://api.jikan.moe/v4';
+  var API = 'https://api.tenrai.org/v1';
   var STORAGE_KEY = 'noir-anime-watchlist-v1';
   var state = { view: 'discover', query: '', page: 1, items: [], selected: null, searchTimer: null, requestId: 0, toastTimer: null, deferredInstall: null };
   var els = {};
