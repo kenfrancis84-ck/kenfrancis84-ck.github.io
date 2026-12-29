@@ -1,5 +1,5 @@
 'use strict';
-var CACHE_NAME = 'noir-anime-shell-v2';
+var CACHE_NAME = 'noir-anime-shell-v3';
 var ROOT = new URL('./', self.location.href);
 var SHELL = ['.', 'index.html', 'styles.css', 'core.js', 'loader.js', 'app-1.part', 'app-2.part', 'app-3.part', 'app-4.part', 'manifest.webmanifest', 'icon.svg'].map(function (path) { return new URL(path, ROOT).href; });
 
