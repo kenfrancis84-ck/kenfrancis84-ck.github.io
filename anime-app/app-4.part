@@ -1,0 +1,22 @@
+ing) showUpdate(registration.waiting);
+      registration.addEventListener('updatefound', function () {
+        var worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener('statechange', function () { if (worker.state === 'installed' && navigator.serviceWorker.controller) showUpdate(worker); });
+      });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!window.noirReloaded) { window.noirReloaded = true; location.reload(); }
+      });
+    }).catch(function () { /* The online app remains usable if service workers are unavailable. */ });
+  }
+  function showUpdate(worker) { window.noirWaitingWorker = worker; $('updateBanner').hidden = false; }
+  function init() {
+    ['grid', 'status', 'retry', 'listCount', 'toast', 'dialog', 'detail', 'tabs', 'sectionTitle', 'sectionEyebrow', 'searchInput', 'clearSearch', 'install'].forEach(function (key) {
+      var ids = { grid: 'animeGrid', status: 'statusMessage', retry: 'retryBtn', listCount: 'listCount', toast: 'toast', dialog: 'detailDialog', detail: 'detailContent', tabs: 'tabs', sectionTitle: 'sectionTitle', sectionEyebrow: 'sectionEyebrow', searchInput: 'searchInput', clearSearch: 'clearSearch', install: 'installBtn' };
+      els[key] = $(ids[key]);
+    });
+    els.tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    bindEvents(); updateCount(); renderCatalog(); loadCatalog(); registerServiceWorker();
+  }
+  document.addEventListener('DOMContentLoaded', init);
+})();
