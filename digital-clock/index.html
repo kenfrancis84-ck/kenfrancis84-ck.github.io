@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080f29">
+  <title>Digital Clock</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { min-height: 100vh; min-height: 100dvh; margin: 0; display: grid; place-items: center; overflow: hidden; padding: 20px; color: #f4f8ff; background: radial-gradient(ellipse at 50% 25%, #152854 0%, #090f2a 43%, #050818 100%); }
+    .window { width: min(100%, 530px); position: relative; isolation: isolate; overflow: hidden; border: 1px solid #98b5e077; border-radius: 19px; background: linear-gradient(160deg, rgba(19, 34, 68, .94), rgba(8, 13, 34, .98) 60%); box-shadow: 0 30px 80px #0008, inset 0 1px 0 #ffffff24, 0 0 40px #327bcb1c; }
+    .window::before, .window::after { content: ""; position: absolute; z-index: -1; pointer-events: none; bottom: -88px; width: 65%; height: 140px; filter: blur(2px); border-radius: 50%; transform: rotate(17deg); background: radial-gradient(ellipse at top, #1675ca8a, #5031a656 50%, transparent 72%); }
+    .window::before { left: -8%; } .window::after { right: -7%; transform: rotate(-17deg); background: radial-gradient(ellipse at top, #7a39e999, #1758ad52 55%, transparent 72%); }
+    .topbar { display: flex; align-items: center; gap: 7px; height: 37px; padding: 0 15px; border-bottom: 1px solid #9ab3d530; background: linear-gradient(#7985a438, #202b4b44); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; } .red { background: #ff655e; } .yellow { background: #ffbf44; } .green { background: #32c56b; }
+    .bar { width: 52%; height: 11px; margin: auto; border-radius: 50px; background: #a4b3d126; }
+    main { padding: 34px 22px 55px; text-align: center; }
+    h1 { margin: 0 0 25px; font-size: clamp(21px, 5vw, 27px); line-height: 1.2; letter-spacing: .01em; text-shadow: 0 0 18px #b8d6ff60; }
+    .clock-border { display: inline-block; padding: 2px; max-width: 100%; border-radius: 13px; background: linear-gradient(110deg, #03edfa, #2194e6 48%, #e151ff); box-shadow: -5px 0 22px #00f2ff99, 5px 0 22px #dd36ff99, 0 0 10px #8a66ff88; }
+    .clock { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2.5vw, 15px); background: #101932; border-radius: 11px; padding: clamp(11px, 3vw, 16px) clamp(12px, 3vw, 22px); white-space: nowrap; }
+    #time { font-variant-numeric: tabular-nums; font-weight: 750; font-size: clamp(29px, 8.5vw, 56px); letter-spacing: .035em; line-height: 1; text-shadow: 0 0 18px #e6f7ff8c; }
+    #period { color: #49e8ff; font-size: clamp(12px, 3.3vw, 17px); font-weight: 750; padding: 5px 7px; border: 1px solid #48d5fa79; border-radius: 5px; background: #142e51; text-shadow: 0 0 9px #38e7ff; }
+    .date { width: fit-content; max-width: 100%; display: flex; align-items: center; gap: 9px; margin: 24px auto 0; padding: 8px 14px; border: 1px solid #8ca5cc55; border-radius: 8px; background: #0b142aad; color: #d3def4; font-size: clamp(13px, 3.7vw, 16px); }
+    .date svg { width: 17px; height: 17px; flex: none; stroke: #b6d5ec; }
+    @media (max-width: 350px) { body { padding: 12px; } main { padding-inline: 12px; } .clock { gap: 7px; padding-inline: 10px; } }
+    @media (prefers-reduced-motion: no-preference) { .clock-border { animation: glow 3s ease-in-out infinite alternate; } @keyframes glow { from { filter: brightness(.9); } to { filter: brightness(1.15); } } }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="topbar" aria-hidden="true"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="bar"></span></div>
+    <main>
+      <h1>Digital Clock</h1>
+      <div class="clock-border"><div class="clock"><time id="time" aria-label="Current time">--:--:--</time><span id="period">--</span></div></div>
+      <div class="date"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 10h18"></path></svg><time id="date">Loading date...</time></div>
+    </main>
+  </div>
+  <script>
+    const clock = document.getElementById('time');
+    const period = document.getElementById('period');
+    const date = document.getElementById('date');
+    const dateFormat = new Intl.DateTimeFormat('en-US', {weekday:'short', month:'short', day:'numeric', year:'numeric'});
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours();
+      const pad = number => String(number).padStart(2, '0');
+      clock.textContent = `${pad(hours % 12 || 12)}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      clock.dateTime = now.toISOString();
+      period.textContent = hours >= 12 ? 'PM' : 'AM';
+      date.textContent = dateFormat.format(now);
+      date.dateTime = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
+  </script>
+</body>
+</html>
